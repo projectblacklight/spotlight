@@ -1753,6 +1753,8 @@ form.edit_solr_document {
       border-color: white;
     }
     display: none;
+    vertical-align: middle;
+    margin-block: -1rem;
   }
   [data-expanded-add-button] {
     text-align: start;
