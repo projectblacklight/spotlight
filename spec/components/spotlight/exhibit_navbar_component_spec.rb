@@ -101,6 +101,13 @@ RSpec.describe Spotlight::ExhibitNavbarComponent, type: :component do
       expect(rendered).to have_text 'Search'
     end
 
+    it 'renders the search bar without grid column classes' do
+      allow(current_exhibit).to receive(:searchable?).and_return(true)
+      allow(Blacklight::SearchBarComponent).to receive(:new).and_call_original
+      rendered
+      expect(Blacklight::SearchBarComponent).to have_received(:new).with(hash_including(classes: %w[search-query-form]))
+    end
+
     it 'does not include the search bar when the exhibit is not searchable' do
       allow(current_exhibit).to receive(:searchable?).and_return(false)
       expect(rendered).to have_no_text 'Search'
