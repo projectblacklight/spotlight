@@ -22,6 +22,10 @@
       border-color: white;
     }
     display: none;
+    /* The field is taller than the label; center it on the label's line and
+       let it overflow into the button's padding so the button doesn't grow. */
+    vertical-align: middle;
+    margin-block: -1rem;
   }
   [data-expanded-add-button] {
     text-align: start;
