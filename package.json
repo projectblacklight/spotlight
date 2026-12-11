@@ -1,6 +1,6 @@
 {
   "name": "spotlight-frontend",
-  "version": "6.0.0-rc.3",
+  "version": "6.0.0-rc.4",
   "description": "Exhibits plugin for blacklight",
   "main": "app/assets/javascripts/spotlight",
   "type": "module",
