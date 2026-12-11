@@ -10,6 +10,6 @@
     </tr>
   </thead>
 
-  <% document_presenters = documents.map { |doc| document_presenter(doc) } -%>
+  <% document_presenters = documents.map { |doc| document_presenter(doc, view_config:) } -%>
   <%= render view_config.document_component.with_collection(document_presenters) %>
 </table>
