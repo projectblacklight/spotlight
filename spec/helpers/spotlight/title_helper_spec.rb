@@ -42,7 +42,8 @@ RSpec.describe Spotlight::TitleHelper, type: :helper do
 
     it 'strips out any HTML tags' do
       allow(helper).to receive_messages(application_name: 'B')
-      expect(helper.set_html_page_title('<b>text</b> should not include HTML')).to eq 'text should not include HTML | B'
+      helper.set_html_page_title('<b>text</b> should not include HTML')
+      expect(helper.content_for(:page_title)).to eq 'text should not include HTML | B'
     end
   end
 
