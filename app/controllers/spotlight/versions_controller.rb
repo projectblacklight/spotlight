@@ -33,7 +33,7 @@ module Spotlight
                   end
 
       view_context.link_to(link_name, revert_version_path(@version.next, redo: !params[:redo]),
-                           data: { method: :post, turbo_method: :post })
+                           data: { turbo_method: :post })
     end
   end
 end

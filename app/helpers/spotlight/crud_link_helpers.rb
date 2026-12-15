@@ -36,9 +36,7 @@ module Spotlight
       link_to_options = args.extract_options!
       link = args.first || [spotlight, model]
       default_options = { data: {
-        method: :delete,
         turbo_method: :delete,
-        confirm: action_default_value(model, :destroy_are_you_sure),
         turbo_confirm: action_default_value(model, :destroy_are_you_sure)
       } }
       link_to action_default_value(model, :destroy), link, default_options.merge(link_to_options)
@@ -48,9 +46,7 @@ module Spotlight
       link_to_options = args.extract_options!
       link = args.first || [spotlight, model.exhibit, model]
       default_options = { data: {
-        method: :delete,
         turbo_method: :delete,
-        confirm: action_default_value(model, :destroy_are_you_sure),
         turbo_confirm: action_default_value(model, :destroy_are_you_sure)
       } }
       link_to action_default_value(model, :destroy), link, default_options.merge(link_to_options)

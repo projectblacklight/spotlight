@@ -4,7 +4,6 @@
     <div>
       <%= link_to(t('spotlight.admin_users.index.remove_roles'), helpers.spotlight.remove_exhibit_roles_admin_user_path(user),
             data: {
-              method: :delete,
               turbo_method: :delete,
               turbo_confirm: t('spotlight.admin_users.index.remove_roles_confirm', email: user.email)
             },
