@@ -129,7 +129,7 @@ module Spotlight
       return if @page.versions.blank?
 
       view_context.link_to(t(:'spotlight.versions.undo'), revert_version_path(@page.versions.last),
-                           data: { method: :post, turbo_method: :post })
+                           data: { turbo_method: :post })
     end
 
     def undo_notice(key)
