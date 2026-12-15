@@ -386,6 +386,31 @@ RSpec.describe 'Translation editing', type: :feature do
     end
   end
 
+  describe 'recreating a translated page', :js do
+    let(:about_page) { FactoryBot.create(:about_page, exhibit:, title: 'About page') }
+
+    before do
+      about_page.clone_for_locale('fr').tap { |p| p.title = 'French title' }.save
+      visit spotlight.edit_exhibit_translations_path(exhibit, language: 'fr', tab: 'pages')
+    end
+
+    it 'asks for confirmation before replacing the translation with the default page' do
+      within '.translation-about-page-settings' do
+        expect(page).to have_link 'French title'
+
+        accept_confirm(/Are you sure you want to recreate this page?/) do
+          click_link 'Recreate'
+        end
+      end
+
+      expect(page).to have_text 'The about page was created.'
+      within '.translation-about-page-settings' do
+        expect(page).to have_no_link 'French title'
+        expect(page).to have_link 'About page', count: 2
+      end
+    end
+  end
+
   describe 'translation progress counter', :js do
     before do
       FactoryBot.create(:translation, exhibit:, locale: 'fr', key: "#{exhibit.slug}.title", value: 'Titre')
