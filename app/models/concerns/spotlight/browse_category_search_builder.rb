@@ -15,7 +15,11 @@ module Spotlight
     def apply_browse_category_defaults(solr_params)
       return unless current_browse_category
 
-      solr_params.merge!(browse_category_search_builder.to_hash.except(:q))
+      saved_params = browse_category_search_builder.to_hash.except(:q)
+      # A search within the category uses the default search field, not the saved one.
+      saved_params = saved_params.except(:qf, :pf) if search_state.query_param.present?
+
+      solr_params.merge!(saved_params)
     end
 
     def fix_up_browse_category_defaults(solr_params)
@@ -40,17 +44,18 @@ module Spotlight
       # this type of query must be parsed by lucene to function
       solr_params[:defType] = 'lucene'
 
-      # This replicates existing spotlight 2.x search behavior, more or less. It
-      # doesn't take into account the possibility that the browse category query
-      # could use a different search field (which.. doesn't have an existing UI
-      # control.. and may require additional upstream work to properly encapsulate
-      # the two query parameters)
       must_values.map! do |q|
-        q.is_a?(String) ? { edismax: { query: q } } : q
+        next q unless q.is_a?(String)
+
+        { edismax: { query: q, **(q == query ? saved_query_fields : {}) } }
       end
     end
 
     private
+
+    def saved_query_fields
+      browse_category_search_builder.to_hash.slice(:qf, :pf).to_h.symbolize_keys
+    end
 
     def current_exhibit
       blacklight_config.current_exhibit
